@@ -1,0 +1,18 @@
+# debian:bookworm-slim — pin digest when bumping (see README)
+FROM docker.io/library/debian:bookworm-slim
+
+RUN apt-get update \
+	&& DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+		openssh-server bash ca-certificates \
+	&& rm -rf /var/lib/apt/lists/*
+
+RUN useradd -m -s /bin/bash test \
+	&& echo 'test:ssh-test' | chpasswd \
+	&& mkdir -p /var/run/sshd \
+	&& ssh-keygen -A
+
+COPY podman/sshd-lab.conf /etc/ssh/sshd_config.d/lab.conf
+RUN printf '%s\n' 'Include /etc/ssh/sshd_config.d/*.conf' > /etc/ssh/sshd_config
+
+EXPOSE 22
+CMD ["/usr/sbin/sshd", "-D", "-e"]
