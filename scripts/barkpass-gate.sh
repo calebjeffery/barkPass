@@ -10,4 +10,6 @@ if [[ "${answer}" != "${expected}" ]]; then
 	exit 1
 fi
 
+# Ready marker for woofSSH (post-login app auth complete)
+printf 'woof\n'
 exec bash -l

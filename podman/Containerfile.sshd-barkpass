@@ -3,7 +3,7 @@ FROM docker.io/library/debian:bookworm-slim
 
 RUN apt-get update \
 	&& DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-		openssh-server bash ca-certificates \
+		openssh-server bash ca-certificates wget tar \
 	&& rm -rf /var/lib/apt/lists/*
 
 RUN useradd -m -s /bin/bash test \
